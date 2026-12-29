@@ -971,7 +971,7 @@
     <string name="playlist_empty_title">Esta lista de reproducción está vacía</string>
     <string name="delete_playlist_dialog_title">¿Eliminar lista de reproducción?</string>
     <string name="delete_playlist_dialog_text">Esto eliminará permanentemente \'%1$s\' y todos sus videos.</string>
-    <string name="welcome_to_flow">Bienvenido a Fluir</string>
+    <string name="welcome_to_flow">Bienvenido a Glow Player</string>
     <string name="onboarding_subtitle">Cuéntanos en qué estás interesado</string>
     <string name="onboarding_instructions">Elige al menos 3 temas para personalizar tu experiencia</string>
     <string name="btn_skip_for_now">Saltar por ahora</string>
@@ -1293,7 +1293,7 @@
     <string name="deep_flow_mode_subtitle">Pausar el aprendizaje e historial de búsqueda</string>
     <string name="deep_flow_expires_in">Caduca en %s</string>
     <string name="deep_flow_learning_paused">APRENDIZAJE EN PAUSA</string>
-    <string name="deep_flow_mode_title">Modo __KEEP_DEEP_GLOW PLAYER__</string>
+    <string name="deep_flow_mode_title">Modo Deep Flow</string>
     <string name="deep_flow_expire_duration_title">Desactivación automática tras</string>
     <string name="deep_flow_dialog_body">¿Cuánto tiempo debe permanecer en pausa el aprendizaje?</string>
     <string name="deep_flow_duration_1h">1 hora</string>
@@ -2064,7 +2064,7 @@
     <string name="download_sabr_failed">Error en la descarga SABR</string>
     <string name="download_sabr_failed_try_again">Error en la descarga SABR. Inténtalo de nuevo.</string>
     <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/clientelitle-droid/Flow</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_reddit_subtitle">r/Glow Player_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
