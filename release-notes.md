@@ -1,4 +1,4 @@
-# Flow v3.0.5
+# Glow Player v3.0.5
 
 **Release date:** 2026-11-16
 **Status:** Stable
