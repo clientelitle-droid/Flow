@@ -318,7 +318,7 @@
     <string name="cover_shape_soft_burst">Soft burst</string>
     <string name="cover_shape_boom">Boom</string>
     <string name="cover_shape_soft_boom">Soft boom</string>
-    <string name="cover_shape_flower">Glow Playerer</string>
+    <string name="cover_shape_flower">Glow Player</string>
     <string name="cover_shape_puffy">Puffy</string>
     <string name="cover_shape_puffy_diamond">Puffy diamond</string>
     <string name="cover_shape_pixel_circle">Pixel circle</string>
@@ -1044,7 +1044,7 @@
     <string name="settings_reset_everything">Reset Everything</string>
     <string name="settings_analyzing_interactions">Analyzing your interactions...</string>
     <string name="settings_view_analytics">View Analytics</string>
-    <!-- __KEEP_DEEP_GLOW PLAYER__ Mode -->
+    <!-- Deep Flow Mode -->
     <string name="deep_flow_mode_title">__KEEP_DEEP_GLOW PLAYER__ Mode</string>
     <string name="deep_flow_mode_subtitle">Pause learning and search history</string>
     <string name="deep_flow_learning_paused">LEARNING PAUSED</string>
@@ -1238,8 +1238,8 @@
     <string name="icon_name_flow_red">Glow Teddy</string>
     <string name="icon_name_flow_light">Classic Light</string>
     <string name="icon_name_flow_play">Classic Play</string>
-    <string name="icon_name_amoled">AMOLED Dark</string>
-    <string name="icon_name_monochrome">Monochrome</string>
+    <string name="icon_name_amoled">Glow Teddy Dark</string>
+    <string name="icon_name_monochrome">Glow Teddy Mono</string>
     <string name="icon_name_ghost">Ghost</string>
     <string name="icon_name_dynamic">Material You</string>
     <string name="icon_name_material_sky">Material Sky</string>
@@ -2577,7 +2577,7 @@
     <string name="about_creator">Creator</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">Website</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/clientelitle-droid/Flow</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_reddit_subtitle">r/Glow Player_Official</string>
     <string name="github_subtitle">Source code &amp; Issues</string>
