@@ -1045,7 +1045,7 @@
     <string name="settings_analyzing_interactions">Analyzing your interactions...</string>
     <string name="settings_view_analytics">View Analytics</string>
     <!-- Deep Flow Mode -->
-    <string name="deep_flow_mode_title">__KEEP_DEEP_GLOW PLAYER__ Mode</string>
+    <string name="deep_flow_mode_title">Deep Flow Mode</string>
     <string name="deep_flow_mode_subtitle">Pause learning and search history</string>
     <string name="deep_flow_learning_paused">LEARNING PAUSED</string>
     <string name="deep_flow_expires_in">Expires in %s</string>
@@ -1053,18 +1053,18 @@
     <string name="deep_flow_expire_duration_subtitle">Learning resumes automatically after %s</string>
     <string name="deep_flow_save_history_title">Save to watch history</string>
     <string name="deep_flow_save_history_subtitle">Keep watch history without teaching recommendations</string>
-    <string name="deep_flow_scrobble_title">Scrobble during __KEEP_DEEP_GLOW PLAYER__</string>
-    <string name="taste_learning_paused">__KEEP_DEEP_GLOW PLAYER__ is on, learning is paused</string>
+    <string name="deep_flow_scrobble_title">Scrobble during Deep Flow</string>
+    <string name="taste_learning_paused">Deep Flow is on, learning is paused</string>
     <string name="deep_flow_scrobble_subtitle">Keep sending listens to Last.fm, Libre.fm and ListenBrainz</string>
     <string name="deep_flow_on_search_title">Show on search</string>
-    <string name="deep_flow_on_search_subtitle">A __KEEP_DEEP_GLOW PLAYER__ switch above recent searches</string>
-    <string name="deep_flow_long_press_hint">Long-press the Glow Player logo or name on Home to switch __KEEP_DEEP_GLOW PLAYER__</string>
+    <string name="deep_flow_on_search_subtitle">A Deep Flow switch above recent searches</string>
+    <string name="deep_flow_long_press_hint">Long-press the Glow Player logo or name on Home to switch Deep Flow</string>
     <string name="deep_flow_dialog_title">Pause Duration</string>
     <string name="deep_flow_dialog_body">How long should learning stay paused?</string>
-    <string name="deep_flow_enabled_message">__KEEP_DEEP_GLOW PLAYER__ enabled</string>
-    <string name="deep_flow_disabled_message">__KEEP_DEEP_GLOW PLAYER__ disabled</string>
-    <string name="deep_flow_expired_message">__KEEP_DEEP_GLOW PLAYER__ timer ended</string>
-    <string name="deep_flow_active_until_disabled">__KEEP_DEEP_GLOW PLAYER__ stays active until you turn it off</string>
+    <string name="deep_flow_enabled_message">Deep Flow enabled</string>
+    <string name="deep_flow_disabled_message">Deep Flow disabled</string>
+    <string name="deep_flow_expired_message">Deep Flow timer ended</string>
+    <string name="deep_flow_active_until_disabled">Deep Flow stays active until you turn it off</string>
     <string name="deep_flow_duration_never">Never</string>
     <string name="deep_flow_duration_1h">1 hour</string>
     <string name="deep_flow_duration_2h">2 hours</string>
@@ -1248,7 +1248,7 @@
     <string name="icon_name_expressive_segmented">Segmented F</string>
     <string name="icon_name_expressive_play">Sunny Play</string>
     <string name="icon_name_expressive_sky">Sky Clover</string>
-    <string name="icon_name_expressive_mint">Mint Glow Playerer</string>
+    <string name="icon_name_expressive_mint">Mint Teddy</string>
     <string name="icon_name_expressive_cookie">Night Cookie</string>
     <string name="icon_name_expressive_oval">Oval</string>
     <string name="icon_name_expressive_pill">Pill</string>
@@ -1641,7 +1641,7 @@
     <string name="content_settings_home_subscriptions_subtitle">Mix videos from channels you follow into Home</string>
     <string name="settings_section_watch_history">Watch history</string>
     <string name="pause_watch_history_title">Pause watch history</string>
-    <string name="pause_watch_history_subtitle">Stop saving what you watch. __KEEP_DEEP_GLOW PLAYER__ also pauses learning</string>
+    <string name="pause_watch_history_subtitle">Stop saving what you watch. Deep Flow also pauses learning</string>
     <string name="content_settings_show_app_logo_title">Show app logo icon</string>
     <string name="content_settings_show_app_logo_subtitle">Show the Glow Player logo in the Home top bar</string>
     <string name="settings_top_bar_profile_title">Profile in the top bar</string>
