@@ -405,82 +405,15 @@ jobs:
             exit 1
           fi
 
-      # The universal APKs are the README's download for any device; IzzyOnDroid ships the FOSS arm64-v8a APK.
-      - name: Upload GitHub universal APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      # Publish only one download: the universal FOSS APK.
+      - name: Upload single universal APK
         uses: actions/upload-artifact@v7
         with:
-          name: glow-player-github-universal-release-apk
-          path: app/build/outputs/apk/github/release/app-github-universal-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload GitHub ARM64 APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-github-arm64-release-apk
-          path: app/build/outputs/apk/github/release/app-github-arm64-v8a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload GitHub ARMv7 APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-github-armeabi-v7a-release-apk
-          path: app/build/outputs/apk/github/release/app-github-armeabi-v7a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload Nightly APK
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-nightly-apk
-          path: dist-nightly/*
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Upload FOSS universal APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-foss-universal-release-apk
+          name: glow-player-apk
           path: app/build/outputs/apk/foss/release/app-foss-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
-
-      - name: Upload FOSS ARM64 APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-foss-arm64-release-apk
-          path: app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload FOSS ARMv7 APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-foss-armeabi-v7a-release-apk
-          path: app/build/outputs/apk/foss/release/app-foss-armeabi-v7a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      # Crash reports name the R8 map id in every frame; the matching mapping turns them back into
-      # source lines with retrace. Kept longer than the APKs because reports arrive weeks later.
-      - name: Upload R8 mappings
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-r8-mappings
-          path: app/build/outputs/mapping/*/mapping.txt
-          if-no-files-found: warn
-          retention-days: 90
 
   # Signed-in YouTube, built on its own runner: a third R8 build would not fit the build job's memory.
   auth:
@@ -563,26 +496,6 @@ jobs:
       - name: Check R8 output
         run: python3 .github/scripts/release_apk_guard.py app/build/outputs/apk/auth/release/app-auth-arm64-v8a-release*.apk
 
-      - name: Upload auth APKs
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-auth-release-apk
-          path: |
-            app/build/outputs/apk/auth/release/app-auth-universal-release*.apk
-            app/build/outputs/apk/auth/release/app-auth-arm64-v8a-release*.apk
-            app/build/outputs/apk/auth/release/app-auth-armeabi-v7a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload auth R8 mapping
-        uses: actions/upload-artifact@v7
-        with:
-          name: glow-player-auth-r8-mapping
-          path: app/build/outputs/mapping/authRelease/mapping.txt
-          if-no-files-found: warn
-          retention-days: 90
-
   # Apart from the tests job, which already takes up to 27 of its 45 minutes for two flavors.
   auth_tests:
     name: Auth unit tests
@@ -632,80 +545,6 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # A rolling prerelease under the tag "nightly". GitHub's "latest release"
-  # never includes a prerelease, so stable builds never see it; nightly
-  # builds read it by tag (UpdateRepository).
-  nightly:
-    name: Publish nightly
-    needs: [checks, tests, lint, build]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-    permissions:
-      contents: write
-    concurrency:
-      group: nightly-publish
-      cancel-in-progress: false
-
-    steps:
-      - name: Checkout nightly notes
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-          sparse-checkout: |
-            .github/nightly-notes
-            .github/scripts
-
-      - name: Download nightly APK
-        uses: actions/download-artifact@v8
-        with:
-          name: glow-player-nightly-apk
-          path: dist-nightly/
-
-      - name: Move the nightly tag and replace its assets
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          apk="glow-player-nightly-${GITHUB_RUN_NUMBER}.apk"
-          runs="nightly-note-runs.json"
-          test -f "dist-nightly/$apk"
-          mkdir -p nightly-state
-          previous_run="$GITHUB_RUN_NUMBER"
-          if gh release view nightly >/dev/null 2>&1; then
-            assets="$(gh release view nightly --json assets --jq '.assets[].name')"
-            last_apk="$(printf '%s\n' "$assets" | grep -E '^glow-player-nightly-[0-9]+\.apk$' | head -n 1 || true)"
-            if [ -n "$last_apk" ]; then
-              previous_run="${last_apk#glow-player-nightly-}"
-              previous_run="${previous_run%.apk}"
-            fi
-            if printf '%s\n' "$assets" | grep -qx "$runs"; then
-              gh release download nightly -p "$runs" -D nightly-state --clobber
-            fi
-          fi
-          # Built before the tag moves, so a failure here leaves the previous nightly intact.
-          python3 .github/scripts/nightly_notes.py \
-            --intro "Built from ${GITHUB_SHA::7} by run ${GITHUB_RUN_NUMBER}. Installs next to the stable app as Glow Player Nightly and updates itself from here." \
-            --run "$GITHUB_RUN_NUMBER" --previous-run "$previous_run" \
-            --runs-in "nightly-state/$runs" --runs-out "dist-nightly/$runs" \
-            > nightly-body.md
-          if gh release view nightly >/dev/null 2>&1; then
-            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/nightly" -f sha="$GITHUB_SHA" -F force=true >/dev/null
-          else
-            gh release create nightly --target "$GITHUB_SHA" --prerelease --latest=false \
-              --title "Flow nightly" --notes "Rolling nightly build."
-          fi
-          gh release upload nightly "dist-nightly/$apk" dist-nightly/checksums.txt "dist-nightly/$runs" --clobber
-          for old in $(gh release view nightly --json assets --jq '.assets[].name'); do
-            if [ "$old" != "$apk" ] && [ "$old" != "checksums.txt" ] && [ "$old" != "$runs" ]; then
-              gh release delete-asset nightly "$old" --yes
-            fi
-          done
-          gh release edit nightly --prerelease --latest=false \
-            --title "Flow nightly ${GITHUB_RUN_NUMBER}" \
-            --notes-file nightly-body.md
-
   release:
     name: Create Release
     needs: [checks, tests, lint, build, auth, auth_tests]
@@ -719,34 +558,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Download release APKs
+      - name: Download single universal APK
         uses: actions/download-artifact@v8
         with:
-          pattern: glow-player-*-release-apk
+          name: glow-player-apk
           path: dist/
-          merge-multiple: true
 
-      # glow-player.apk and glow-player-foss.apk are the universal builds and are a public
-      # contract: IzzyOnDroid matches release assets by file name, and the
-      # README links to them directly. Do not rename or drop them without
-      # first updating the IzzyOnDroid entry for io.github.aedev.flow.
-      - name: Rename APKs for release
+      - name: Rename APK for release
         run: |
           set -euo pipefail
-          mv dist/app-github-universal-release.apk   dist/glow-player.apk
-          mv dist/app-foss-universal-release.apk     dist/glow-player-foss.apk
-          mv dist/app-github-arm64-v8a-release.apk   dist/glow-player-arm64-v8a.apk
-          mv dist/app-github-armeabi-v7a-release.apk dist/glow-player-armeabi-v7a.apk
-          mv dist/app-foss-arm64-v8a-release.apk     dist/glow-player-foss-arm64-v8a.apk
-          mv dist/app-foss-armeabi-v7a-release.apk   dist/glow-player-foss-armeabi-v7a.apk
-          mv dist/app-auth-universal-release.apk     dist/glow-player-auth.apk
-          mv dist/app-auth-arm64-v8a-release.apk     dist/glow-player-auth-arm64-v8a.apk
-          mv dist/app-auth-armeabi-v7a-release.apk   dist/glow-player-auth-armeabi-v7a.apk
+          mv dist/app-foss-universal-release.apk dist/glow-player.apk
 
-      - name: Generate checksums
+      - name: Generate checksum
         run: |
           cd dist
-          sha256sum glow-player*.apk > checksums.txt
+          sha256sum glow-player.apk > checksums.txt
           cat checksums.txt
 
       - name: Get version from tag
@@ -769,15 +595,6 @@ jobs:
           generate_release_notes: false
           files: |
             dist/glow-player.apk
-            dist/glow-player-foss.apk
-            dist/glow-player-arm64-v8a.apk
-            dist/glow-player-armeabi-v7a.apk
-            dist/glow-player-foss-arm64-v8a.apk
-            dist/glow-player-foss-armeabi-v7a.apk
-            dist/glow-player-auth.apk
-            dist/glow-player-auth-arm64-v8a.apk
-            dist/glow-player-auth-armeabi-v7a.apk
-            dist/checksums.txt
           draft: false
           prerelease: false
         env:
