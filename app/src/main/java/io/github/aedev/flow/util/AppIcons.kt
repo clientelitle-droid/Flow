@@ -25,6 +25,5 @@ object AppIcons {
 
     val ALL_SUFFIXES: List<String> = ALL.map { it.suffix }
 
-    fun icon(suffix: String): LauncherIcon =
-        ALL.firstOrNull { it.suffix == suffix } ?: ALL.first { it.suffix == DEFAULT_SUFFIX }
+    fun icon(suffix: String): LauncherIcon = ALL.firstOrNull { it.suffix == suffix } ?: ALL.first { it.suffix == DEFAULT_SUFFIX }
 }
