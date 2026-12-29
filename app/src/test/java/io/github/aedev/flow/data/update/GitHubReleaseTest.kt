@@ -11,7 +11,8 @@ class GitHubReleaseTest {
         digest: String? = null,
     ) = GitHubAsset(name, "https://example.test/$name", size, digest)
 
-    private val splits = listOf(asset("glow-player-armeabi-v7a.apk"), asset("glow-player-foss-arm64-v8a.apk"), asset("glow-player-arm64-v8a.apk"))
+    private val splits =
+        listOf(asset("glow-player-armeabi-v7a.apk"), asset("glow-player-foss-arm64-v8a.apk"), asset("glow-player-arm64-v8a.apk"))
 
     @Test
     fun `an arm64 device gets the arm64 github build`() {
@@ -35,7 +36,9 @@ class GitHubReleaseTest {
 
     @Test
     fun `a foss build is never picked`() {
-        assertThat(selectApk(listOf(asset("glow-player-foss.apk"), asset("glow-player.apk")), listOf("arm64-v8a"))?.name).isEqualTo("glow-player.apk")
+        assertThat(
+            selectApk(listOf(asset("glow-player-foss.apk"), asset("glow-player.apk")), listOf("arm64-v8a"))?.name,
+        ).isEqualTo("glow-player.apk")
     }
 
     @Test
@@ -48,7 +51,8 @@ class GitHubReleaseTest {
 
     @Test
     fun `the auth build picks only auth apks`() {
-        val assets = splits + listOf(asset("glow-player.apk"), asset("glow-player-auth-armeabi-v7a.apk"), asset("glow-player-auth-arm64-v8a.apk"))
+        val assets =
+            splits + listOf(asset("glow-player.apk"), asset("glow-player-auth-armeabi-v7a.apk"), asset("glow-player-auth-arm64-v8a.apk"))
 
         assertThat(selectApk(assets, listOf("arm64-v8a"), "glow-player-auth")?.name).isEqualTo("glow-player-auth-arm64-v8a.apk")
         assertThat(selectApk(assets, listOf("x86_64"), "glow-player-auth")).isNull()
@@ -58,7 +62,10 @@ class GitHubReleaseTest {
     @Test
     fun `the auth nightly picks only the auth nightly apk`() {
         val nightly =
-            GitHubRelease(tagName = "nightly", assets = listOf(asset("glow-player-nightly-1430.apk"), asset("glow-player-auth-nightly-1431.apk")))
+            GitHubRelease(
+                tagName = "nightly",
+                assets = listOf(asset("glow-player-nightly-1430.apk"), asset("glow-player-auth-nightly-1431.apk")),
+            )
 
         assertThat(
             nightly.toNightlyReleaseIfNewer(currentRun = 1428, apkPrefix = "glow-player-auth")?.apk?.name,
