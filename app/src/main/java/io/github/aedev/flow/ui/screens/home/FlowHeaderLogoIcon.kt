@@ -30,7 +30,7 @@ internal fun Modifier.homeLogoClicks(
 ): Modifier = combinedClickable(onClickLabel = clickLabel, onLongClickLabel = longClickLabel, onClick = onClick, onLongClick = onLongClick)
 
 @Composable
-internal fun GlowHeaderLogoIcon(
+internal fun FlowHeaderLogoIcon(
     isDeepFlowActive: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -39,11 +39,11 @@ internal fun GlowHeaderLogoIcon(
 
     val bgPath =
         remember {
-            PathParser().parsePathString(FLOW_LOGO_BG_PATH).toPath()
+            PathParser().parsePathString(GLOW_TEDDY_BG_PATH).toPath()
         }
     val glyphPath =
         remember {
-            PathParser().parsePathString(FLOW_LOGO_GLYPH_PATH).toPath()
+            PathParser().parsePathString(GLOW_TEDDY_GLYPH_PATH).toPath()
         }
     val incognitoPath =
         remember {
