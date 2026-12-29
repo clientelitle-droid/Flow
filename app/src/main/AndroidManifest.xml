@@ -239,7 +239,7 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
 
-            <!-- A playlist file shared from Flow opens here and is imported. -->
+            <!-- A playlist file shared from Glow Player opens here and is imported. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <action android:name="android.intent.action.SEND" />
@@ -270,7 +270,7 @@
             </intent-filter>
         </service>
 
-        <!-- Media3 playback resumption: a headset's Play after Flow was killed reaches the music
+        <!-- Media3 playback resumption: a headset's Play after Glow Player was closed reaches the music
              service (the only MediaLibraryService), which resumes the saved queue. -->
         <receiver
             android:name="androidx.media3.session.MediaButtonReceiver"
@@ -460,7 +460,7 @@
                 android:resource="@xml/widget_downloads_info" />
         </receiver>
 
-        <!-- Download with Flow in the share menu: a shared link opens the download menu. -->
+        <!-- Download with Glow Player in the share menu: a shared link opens the download menu. -->
         <activity-alias
             android:name=".DownloadShareAlias"
             android:exported="true"
@@ -474,7 +474,7 @@
         </activity-alias>
 
         <!-- App Icon Variants (via activity-alias)                          -->
-        <!-- Default: Flow Red -->
+        <!-- Default: Glow Teddy -->
         <activity-alias
             android:name=".IconFlowRed"
             android:enabled="true"
@@ -488,7 +488,7 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Light -->
+        <!-- Legacy alternate icon: Light -->
         <activity-alias
             android:name=".IconFlowLight"
             android:enabled="false"
@@ -502,7 +502,7 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Play (white background, red video frame + play mark) -->
+        <!-- Legacy alternate icon: Play -->
         <activity-alias
             android:name=".IconFlowPlay"
             android:enabled="false"
