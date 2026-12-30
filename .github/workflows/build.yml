@@ -203,8 +203,8 @@ jobs:
             echo "::error::RELEASE_KEYSTORE_BASE64 is unavailable for a tag build. Refusing to publish unsigned APKs."
             exit 1
           else
-            echo "signed=false" >> "$GITHUB_OUTPUT"
-            echo "Release keystore secret is not available. Continuing with an unsigned CI build."
+            echo "::error::RELEASE_KEYSTORE_BASE64 is required for Glow Player pull-request builds. Refusing to publish an unsigned APK."
+            exit 1
           fi
 
       - name: Decode nightly keystore
