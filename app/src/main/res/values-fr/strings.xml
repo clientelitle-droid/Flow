@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
-    <string name="app_launcher_name" translatable="false">Flow</string>
+    <string name="app_name">Glow Player</string>
+    <string name="app_launcher_name" translatable="false">Glow Player</string>
     <string name="subscriptions_search_placeholder">Rechercher dans les abonnements…</string>
     <string name="subscriptions_sort_label">Trier les chaînes</string>
     <string name="subscriptions_sort_default">Par défaut</string>
@@ -56,7 +56,7 @@
     <string name="copy_logs">Copier les journaux</string>
     <string name="logs_copied">Journaux copiés</string>
     <string name="logs_copy_failed">Impossible de copier les journaux</string>
-    <string name="channel_error_log_clip_label">Journal d\'erreurs de chaîne Flow</string>
+    <string name="channel_error_log_clip_label">Journal d\'erreurs de chaîne Glow Player</string>
     <string name="shorts">Shorts</string>
     <string name="failed_to_load_channel">Échec du chargement de la chaîne</string>
     <string name="subscribers">Abonnés</string>
@@ -87,7 +87,7 @@
     <string name="local_media_empty_title">Aucun élément %1$s trouvé</string>
     <string name="local_media_empty_body">Les vidéos et la musique stockées sur cet appareil apparaîtront ici.</string>
     <string name="local_media_permission_title">Autorisation requise</string>
-    <string name="local_media_permission_body">Autorisez l\'accès à vos médias afin que Flow puisse détecter et lire les vidéos et la musique locales.</string>
+    <string name="local_media_permission_body">Autorisez l\'accès à vos médias afin que Glow Player puisse détecter et lire les vidéos et la musique locales.</string>
     <string name="local_media_grant">Accorder l\'accès</string>
     <string name="library_settings_data_header"><![CDATA[Paramètres et données]]></string>
     <string name="library_manage_data_label">Gérer les données</string>
@@ -407,7 +407,7 @@
     <string name="check_out_video_template">Découvrez cette vidéo : %1$s\nhttps://youtube.com/watch?v=%2$s</string>
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="check_out_short_template">Découvrez ce Short : %1$s\nhttps://youtube.com/shorts/%2$s</string>
-    <string name="link_not_supported">Flow ne peut pas ouvrir ce type de lien</string>
+    <string name="link_not_supported">Glow Player ne peut pas ouvrir ce type de lien</string>
     <string name="content_settings_share_without_text_title">Partager les liens sans texte</string>
     <string name="content_settings_share_without_text_subtitle">Partager uniquement le lien de la vidéo, sans le message « Découvrez cette vidéo »</string>
     <string name="related_videos">Vidéos associées</string>
@@ -419,7 +419,7 @@
     <string name="play_mode_suggestion_body">Cette vidéo dure moins de 2 minutes. Souhaitez-vous passer sur un lecteur dédié ?</string>
     <string name="shorts_player">Lecteur de Shorts</string>
     <string name="music_player">Lecteur musical</string>
-    <string name="music_service_disabled">Impossible de lire la musique. Le service musical de Flow est désactivé sur cet appareil.</string>
+    <string name="music_service_disabled">Impossible de lire la musique. Le service musical de Glow Player est désactivé sur cet appareil.</string>
     <plurals name="channels_count">
         <item quantity="one">%d chaîne</item>
         <item quantity="many">%d chaînes</item>
@@ -568,7 +568,7 @@
     <string name="new_update_available">Nouvelle mise à jour disponible</string>
     <string name="update_available_template">%1$s est maintenant disponible</string>
     <string name="release_notes">NOTES DE VERSION</string>
-    <string name="update_flow">Mettre à jour Flow</string>
+    <string name="update_flow">Mettre à jour Glow Player</string>
     <string name="maybe_later">Plus tard</string>
     <!-- Navigation -->
     <string name="nav_home">Accueil</string>
@@ -715,11 +715,11 @@
     <string name="you">Vous</string>
     <string name="empty_downloads">Aucun téléchargement pour le moment</string>
     <string name="downloads_recover_title">Retrouver les téléchargements d\'une installation précédente</string>
-    <string name="downloads_recover_body">Flow enregistre les téléchargements dans Download/Flow et Music/Flow. Pour lister les fichiers enregistrés lors d\'une installation précédente, autorisez l\'accès aux vidéos et à l\'audio.</string>
+    <string name="downloads_recover_body">Glow Player enregistre les téléchargements dans Download/Glow Player et Music/Glow Player. Pour lister les fichiers enregistrés lors d\'une installation précédente, autorisez l\'accès aux vidéos et à l\'audio.</string>
     <string name="downloads_recover_allow">Autoriser l\'accès</string>
     <string name="downloads_recover_dismiss">Pas maintenant</string>
     <string name="downloads_folder_lost_title">Sélectionner à nouveau votre dossier de téléchargement</string>
-    <string name="downloads_folder_lost_body">Flow a perdu l\'accès au dossier choisi pour les téléchargements, comme cela se produit après une réinstallation. Sélectionnez-le à nouveau pour retrouver vos anciens téléchargements et continuer à y enregistrer vos fichiers.</string>
+    <string name="downloads_folder_lost_body">Glow Player a perdu l\'accès au dossier choisi pour les téléchargements, comme cela se produit après une réinstallation. Sélectionnez-le à nouveau pour retrouver vos anciens téléchargements et continuer à y enregistrer vos fichiers.</string>
     <string name="downloads_folder_lost_choose">Choisir un dossier</string>
     <plurals name="downloads_recovered_count">
         <item quantity="one">%d téléchargement retrouvé depuis une installation précédente</item>
@@ -948,9 +948,9 @@
     <string name="notifications_empty_body">Vous êtes à jour ! Les nouvelles publications de vos abonnements apparaîtront ici.</string>
     <!-- Settings Screen -->
     <string name="settings_title">Paramètres</string>
-    <string name="settings_flow_engine_header">Moteur Flow</string>
+    <string name="settings_flow_engine_header">Moteur Glow Player</string>
     <string name="settings_active_learning">APPRENTISSAGE ACTIF</string>
-    <string name="settings_reset_brain_title">Réinitialiser la personnalité de Flow ?</string>
+    <string name="settings_reset_brain_title">Réinitialiser la personnalité de Glow Player ?</string>
     <string name="settings_reset_brain_body">Cela efface votre profil Flow Brain.\n\n• Les sujets appris sont oubliés.\n• Les traits de personnalité sont réinitialisés.\n• Les recommandations reviennent par défaut.\n\nCette action est irréversible.</string>
     <string name="settings_reset_everything">Tout réinitialiser</string>
     <string name="settings_analyzing_interactions">Analyse de vos interactions en cours…</string>

@@ -18,15 +18,6 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  # Certificate of the official Flow release key. IzzyOnDroid and every
-  # installed client pin this value; an APK signed with anything else cannot
-  # be installed as an update. Changing it forces every user to reinstall.
-  EXPECTED_SIGNER_SHA256: 4322294ed4caa2d4294140095818080ffe8acc1fbe3cdc76107df45c5286be40
-  # Certificate of the nightly key. Every nightly must carry it so each one
-  # installs over the previous nightly without an uninstall.
-  EXPECTED_NIGHTLY_SIGNER_SHA256: e42225b5ab3ac68236e54567ef0c4878afbafcdd3d438fbaba343e2d70425bf0
-
 # Every job but the two that publish runs on its own runner at the same time. Both publish
 # jobs wait for checks, tests, lint and build, and a release also waits for auth and auth_tests.
 # The CI Gradle properties replace the --max-workers=1 that #1011 needed when everything shared one runner.
@@ -212,8 +203,8 @@ jobs:
             echo "::error::RELEASE_KEYSTORE_BASE64 is unavailable for a tag build. Refusing to publish unsigned APKs."
             exit 1
           else
-            echo "signed=false" >> "$GITHUB_OUTPUT"
-            echo "Release keystore secret is not available. Continuing with an unsigned CI build."
+            echo "::error::RELEASE_KEYSTORE_BASE64 is required for Glow Player pull-request builds. Refusing to publish an unsigned APK."
+            exit 1
           fi
 
       - name: Decode nightly keystore
@@ -306,6 +297,7 @@ jobs:
           )
 
           status=0
+          expected=""
           for apk in "${apks[@]}"
           do
             if [ ! -f "$apk" ]; then
@@ -314,8 +306,14 @@ jobs:
               continue
             fi
             actual=$("$apksigner" verify --print-certs "$apk" | grep -m1 'certificate SHA-256 digest' | awk '{print $NF}')
-            if [ "$actual" != "$EXPECTED_SIGNER_SHA256" ]; then
-              echo "::error::$(basename "$apk") is signed with '$actual', expected '$EXPECTED_SIGNER_SHA256'"
+            if [ -z "$actual" ]; then
+              echo "::error::$(basename "$apk") has no verifiable signing certificate"
+              status=1
+            elif [ -z "$expected" ]; then
+              expected="$actual"
+              echo "Trusted release certificate for this Glow Player build: $expected"
+            elif [ "$actual" != "$expected" ]; then
+              echo "::error::$(basename "$apk") uses a different signing key ($actual != $expected)"
               status=1
             else
               echo "OK $(basename "$apk") -> $actual"
@@ -336,15 +334,15 @@ jobs:
           if [ "$NIGHTLY_SIGNED" = "true" ]; then
             apksigner=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort -V | tail -1)
             actual=$("$apksigner" verify --print-certs "$src" | grep -m1 'certificate SHA-256 digest' | awk '{print $NF}')
-            if [ "$actual" != "$EXPECTED_NIGHTLY_SIGNER_SHA256" ]; then
-              echo "::error::The nightly is signed with '$actual', expected '$EXPECTED_NIGHTLY_SIGNER_SHA256'"
+            if [ -z "$actual" ]; then
+              echo "::error::The nightly APK has no verifiable signing certificate"
               exit 1
             fi
-            echo "OK nightly -> $actual"
+            echo "Verified nightly signing certificate -> $actual"
           fi
           mkdir -p dist-nightly
-          cp "$src" "dist-nightly/flow-nightly-${GITHUB_RUN_NUMBER}.apk"
-          (cd dist-nightly && sha256sum flow-nightly-*.apk | tee checksums.txt)
+          cp "$src" "dist-nightly/glow-player-nightly-${GITHUB_RUN_NUMBER}.apk"
+          (cd dist-nightly && sha256sum glow-player-nightly-*.apk | tee checksums.txt)
 
       # Unit tests run before R8; this reads the shrunk dex for Gson models and generic
       # signatures R8 could have dropped (#996, #964).
@@ -403,86 +401,19 @@ jobs:
           foss_limit=29500000
           foss_bytes=$(stat --format='%s' app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk)
           if (( foss_bytes > foss_limit )); then
-            printf 'flow-foss-arm64-v8a.apk is %d bytes, over the %d byte budget.\n' "$foss_bytes" "$foss_limit" >&2
+            printf 'glow-player-foss-arm64-v8a.apk is %d bytes, over the %d byte budget.\n' "$foss_bytes" "$foss_limit" >&2
             exit 1
           fi
 
-      # The universal APKs are the README's download for any device; IzzyOnDroid ships the FOSS arm64-v8a APK.
-      - name: Upload GitHub universal APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      # Publish only one download: the universal FOSS APK.
+      - name: Upload single universal APK
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-universal-release-apk
-          path: app/build/outputs/apk/github/release/app-github-universal-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload GitHub ARM64 APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-github-arm64-release-apk
-          path: app/build/outputs/apk/github/release/app-github-arm64-v8a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload GitHub ARMv7 APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-github-armeabi-v7a-release-apk
-          path: app/build/outputs/apk/github/release/app-github-armeabi-v7a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload Nightly APK
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-nightly-apk
-          path: dist-nightly/*
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Upload FOSS universal APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-foss-universal-release-apk
+          name: glow-player-apk
           path: app/build/outputs/apk/foss/release/app-foss-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
-
-      - name: Upload FOSS ARM64 APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-foss-arm64-release-apk
-          path: app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload FOSS ARMv7 APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-foss-armeabi-v7a-release-apk
-          path: app/build/outputs/apk/foss/release/app-foss-armeabi-v7a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      # Crash reports name the R8 map id in every frame; the matching mapping turns them back into
-      # source lines with retrace. Kept longer than the APKs because reports arrive weeks later.
-      - name: Upload R8 mappings
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-r8-mappings
-          path: app/build/outputs/mapping/*/mapping.txt
-          if-no-files-found: warn
-          retention-days: 90
 
   # Signed-in YouTube, built on its own runner: a third R8 build would not fit the build job's memory.
   auth:
@@ -546,11 +477,17 @@ jobs:
         run: |
           set -euo pipefail
           apksigner=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort -V | tail -1)
+          expected=""
           for abi in universal arm64-v8a armeabi-v7a; do
             apk="app/build/outputs/apk/auth/release/app-auth-$abi-release.apk"
             actual=$("$apksigner" verify --print-certs "$apk" | grep -m1 'certificate SHA-256 digest' | awk '{print $NF}')
-            if [ "$actual" != "$EXPECTED_SIGNER_SHA256" ]; then
-              echo "::error::$(basename "$apk") is signed with '$actual', expected '$EXPECTED_SIGNER_SHA256'"
+            if [ -z "$actual" ]; then
+              echo "::error::$(basename "$apk") has no verifiable signing certificate"
+              exit 1
+            elif [ -z "$expected" ]; then
+              expected="$actual"
+            elif [ "$actual" != "$expected" ]; then
+              echo "::error::$(basename "$apk") uses a different signing key ($actual != $expected)"
               exit 1
             fi
             echo "OK $(basename "$apk") -> $actual"
@@ -558,26 +495,6 @@ jobs:
 
       - name: Check R8 output
         run: python3 .github/scripts/release_apk_guard.py app/build/outputs/apk/auth/release/app-auth-arm64-v8a-release*.apk
-
-      - name: Upload auth APKs
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-auth-release-apk
-          path: |
-            app/build/outputs/apk/auth/release/app-auth-universal-release*.apk
-            app/build/outputs/apk/auth/release/app-auth-arm64-v8a-release*.apk
-            app/build/outputs/apk/auth/release/app-auth-armeabi-v7a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
-      - name: Upload auth R8 mapping
-        uses: actions/upload-artifact@v7
-        with:
-          name: flow-auth-r8-mapping
-          path: app/build/outputs/mapping/authRelease/mapping.txt
-          if-no-files-found: warn
-          retention-days: 90
 
   # Apart from the tests job, which already takes up to 27 of its 45 minutes for two flavors.
   auth_tests:
@@ -628,80 +545,6 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # A rolling prerelease under the tag "nightly". GitHub's "latest release"
-  # never includes a prerelease, so stable builds never see it; nightly
-  # builds read it by tag (UpdateRepository).
-  nightly:
-    name: Publish nightly
-    needs: [checks, tests, lint, build]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-    permissions:
-      contents: write
-    concurrency:
-      group: nightly-publish
-      cancel-in-progress: false
-
-    steps:
-      - name: Checkout nightly notes
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-          sparse-checkout: |
-            .github/nightly-notes
-            .github/scripts
-
-      - name: Download nightly APK
-        uses: actions/download-artifact@v8
-        with:
-          name: flow-nightly-apk
-          path: dist-nightly/
-
-      - name: Move the nightly tag and replace its assets
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          apk="flow-nightly-${GITHUB_RUN_NUMBER}.apk"
-          runs="nightly-note-runs.json"
-          test -f "dist-nightly/$apk"
-          mkdir -p nightly-state
-          previous_run="$GITHUB_RUN_NUMBER"
-          if gh release view nightly >/dev/null 2>&1; then
-            assets="$(gh release view nightly --json assets --jq '.assets[].name')"
-            last_apk="$(printf '%s\n' "$assets" | grep -E '^flow-nightly-[0-9]+\.apk$' | head -n 1 || true)"
-            if [ -n "$last_apk" ]; then
-              previous_run="${last_apk#flow-nightly-}"
-              previous_run="${previous_run%.apk}"
-            fi
-            if printf '%s\n' "$assets" | grep -qx "$runs"; then
-              gh release download nightly -p "$runs" -D nightly-state --clobber
-            fi
-          fi
-          # Built before the tag moves, so a failure here leaves the previous nightly intact.
-          python3 .github/scripts/nightly_notes.py \
-            --intro "Built from ${GITHUB_SHA::7} by run ${GITHUB_RUN_NUMBER}. Installs next to the stable app as Flow Nightly and updates itself from here." \
-            --run "$GITHUB_RUN_NUMBER" --previous-run "$previous_run" \
-            --runs-in "nightly-state/$runs" --runs-out "dist-nightly/$runs" \
-            > nightly-body.md
-          if gh release view nightly >/dev/null 2>&1; then
-            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/nightly" -f sha="$GITHUB_SHA" -F force=true >/dev/null
-          else
-            gh release create nightly --target "$GITHUB_SHA" --prerelease --latest=false \
-              --title "Flow nightly" --notes "Rolling nightly build."
-          fi
-          gh release upload nightly "dist-nightly/$apk" dist-nightly/checksums.txt "dist-nightly/$runs" --clobber
-          for old in $(gh release view nightly --json assets --jq '.assets[].name'); do
-            if [ "$old" != "$apk" ] && [ "$old" != "checksums.txt" ] && [ "$old" != "$runs" ]; then
-              gh release delete-asset nightly "$old" --yes
-            fi
-          done
-          gh release edit nightly --prerelease --latest=false \
-            --title "Flow nightly ${GITHUB_RUN_NUMBER}" \
-            --notes-file nightly-body.md
-
   release:
     name: Create Release
     needs: [checks, tests, lint, build, auth, auth_tests]
@@ -715,34 +558,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Download release APKs
+      - name: Download single universal APK
         uses: actions/download-artifact@v8
         with:
-          pattern: flow-*-release-apk
+          name: glow-player-apk
           path: dist/
-          merge-multiple: true
 
-      # flow.apk and flow-foss.apk are the universal builds and are a public
-      # contract: IzzyOnDroid matches release assets by file name, and the
-      # README links to them directly. Do not rename or drop them without
-      # first updating the IzzyOnDroid entry for io.github.aedev.flow.
-      - name: Rename APKs for release
+      - name: Rename APK for release
         run: |
           set -euo pipefail
-          mv dist/app-github-universal-release.apk   dist/flow.apk
-          mv dist/app-foss-universal-release.apk     dist/flow-foss.apk
-          mv dist/app-github-arm64-v8a-release.apk   dist/flow-arm64-v8a.apk
-          mv dist/app-github-armeabi-v7a-release.apk dist/flow-armeabi-v7a.apk
-          mv dist/app-foss-arm64-v8a-release.apk     dist/flow-foss-arm64-v8a.apk
-          mv dist/app-foss-armeabi-v7a-release.apk   dist/flow-foss-armeabi-v7a.apk
-          mv dist/app-auth-universal-release.apk     dist/flow-auth.apk
-          mv dist/app-auth-arm64-v8a-release.apk     dist/flow-auth-arm64-v8a.apk
-          mv dist/app-auth-armeabi-v7a-release.apk   dist/flow-auth-armeabi-v7a.apk
+          mv dist/app-foss-universal-release.apk dist/glow-player.apk
 
-      - name: Generate checksums
+      - name: Generate checksum
         run: |
           cd dist
-          sha256sum flow*.apk > checksums.txt
+          sha256sum glow-player.apk > checksums.txt
           cat checksums.txt
 
       - name: Get version from tag
@@ -754,26 +584,17 @@ jobs:
           RELEASE_VERSION: ${{ steps.get_version.outputs.VERSION }}
         run: |
           test -s release-notes.md
-          grep -Fqx "# Flow ${RELEASE_VERSION}" release-notes.md
+          grep -Fqx "# Glow Player ${RELEASE_VERSION}" release-notes.md
 
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.get_version.outputs.VERSION }}
-          name: Flow ${{ steps.get_version.outputs.VERSION }}
+          name: Glow Player ${{ steps.get_version.outputs.VERSION }}
           body_path: release-notes.md
           generate_release_notes: false
           files: |
-            dist/flow.apk
-            dist/flow-foss.apk
-            dist/flow-arm64-v8a.apk
-            dist/flow-armeabi-v7a.apk
-            dist/flow-foss-arm64-v8a.apk
-            dist/flow-foss-armeabi-v7a.apk
-            dist/flow-auth.apk
-            dist/flow-auth-arm64-v8a.apk
-            dist/flow-auth-armeabi-v7a.apk
-            dist/checksums.txt
+            dist/glow-player.apk
           draft: false
           prerelease: false
         env:

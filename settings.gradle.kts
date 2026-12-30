@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Flow"
+rootProject.name = "Glow Player"
 include(":app")
 include(":benchmark")
 include(":auth:core")

@@ -239,7 +239,7 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
 
-            <!-- A playlist file shared from Flow opens here and is imported. -->
+            <!-- A playlist file shared from Glow Player opens here and is imported. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <action android:name="android.intent.action.SEND" />
@@ -270,7 +270,7 @@
             </intent-filter>
         </service>
 
-        <!-- Media3 playback resumption: a headset's Play after Flow was killed reaches the music
+        <!-- Media3 playback resumption: a headset's Play after Glow Player was closed reaches the music
              service (the only MediaLibraryService), which resumes the saved queue. -->
         <receiver
             android:name="androidx.media3.session.MediaButtonReceiver"
@@ -460,7 +460,7 @@
                 android:resource="@xml/widget_downloads_info" />
         </receiver>
 
-        <!-- Download with Flow in the share menu: a shared link opens the download menu. -->
+        <!-- Download with Glow Player in the share menu: a shared link opens the download menu. -->
         <activity-alias
             android:name=".DownloadShareAlias"
             android:exported="true"
@@ -473,8 +473,7 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- App Icon Variants (via activity-alias)                          -->
-        <!-- Default: Flow Red -->
+        <!-- Glow Player launcher identity: Teddy, Dark and Monochrome. -->
         <activity-alias
             android:name=".IconFlowRed"
             android:enabled="true"
@@ -488,35 +487,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Light -->
-        <activity-alias
-            android:name=".IconFlowLight"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_light"
-            android:roundIcon="@mipmap/ic_launcher_flow_light_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Flow Play (white background, red video frame + play mark) -->
-        <activity-alias
-            android:name=".IconFlowPlay"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_play"
-            android:roundIcon="@mipmap/ic_launcher_flow_play_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- AMOLED Dark -->
         <activity-alias
             android:name=".IconAmoled"
             android:enabled="false"
@@ -530,7 +500,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Monochrome (white background, dark F letter; Material You compatible) -->
         <activity-alias
             android:name=".IconMonochrome"
             android:enabled="false"
@@ -543,371 +512,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-
-        <!-- Ghost / Outline (dark background, white squircle border + white F) -->
-        <activity-alias
-            android:name=".IconGhost"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_ghost"
-            android:roundIcon="@mipmap/ic_launcher_ghost_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Dynamic / Material You (neutral bg + monochrome layer; system tints on Android 13+) -->
-        <activity-alias
-            android:name=".IconDynamic"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_dynamic"
-            android:roundIcon="@mipmap/ic_launcher_dynamic_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Material Sky -->
-        <activity-alias
-            android:name=".IconMaterialSky"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_material_sky"
-            android:roundIcon="@mipmap/ic_launcher_material_sky_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Material Mint -->
-        <activity-alias
-            android:name=".IconMaterialMint"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_material_mint"
-            android:roundIcon="@mipmap/ic_launcher_material_mint_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Scallop (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveScallop"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_scallop"
-            android:roundIcon="@mipmap/ic_launcher_expressive_scallop_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Segmented F (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveSegmented"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_segmented"
-            android:roundIcon="@mipmap/ic_launcher_expressive_segmented_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Sunny Play (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressivePlay"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_play"
-            android:roundIcon="@mipmap/ic_launcher_expressive_play_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Sky Clover (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveSky"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_sky"
-            android:roundIcon="@mipmap/ic_launcher_expressive_sky_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Mint Flower (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveMint"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_mint"
-            android:roundIcon="@mipmap/ic_launcher_expressive_mint_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Night Cookie (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveCookie"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_cookie"
-            android:roundIcon="@mipmap/ic_launcher_expressive_cookie_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Oval (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_oval"
-            android:roundIcon="@mipmap/ic_launcher_expressive_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Pill (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressivePill"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_pill"
-            android:roundIcon="@mipmap/ic_launcher_expressive_pill_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Clapper (Art) -->
-        <activity-alias
-            android:name=".IconArtClapper"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_clapper"
-            android:roundIcon="@mipmap/ic_launcher_clapper"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Clapper Dark (Art) -->
-        <activity-alias
-            android:name=".IconArtClapperDark"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_clapper_dark"
-            android:roundIcon="@mipmap/ic_launcher_clapper_dark"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Neon (Art) -->
-        <activity-alias
-            android:name=".IconArtNeon"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_neon"
-            android:roundIcon="@mipmap/ic_launcher_neon"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Aurora (Art) -->
-        <activity-alias
-            android:name=".IconArtAurora"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_aurora"
-            android:roundIcon="@mipmap/ic_launcher_aurora"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Mallow (Art) -->
-        <activity-alias
-            android:name=".IconArtMallow"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_mallow"
-            android:roundIcon="@mipmap/ic_launcher_mallow"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Wafer (Art) -->
-        <activity-alias
-            android:name=".IconArtWafer"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_wafer"
-            android:roundIcon="@mipmap/ic_launcher_wafer"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Baklava (Art) -->
-        <activity-alias
-            android:name=".IconArtBaklava"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_baklava"
-            android:roundIcon="@mipmap/ic_launcher_baklava"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Gummy (Art) -->
-        <activity-alias
-            android:name=".IconArtGummy"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_gummy"
-            android:roundIcon="@mipmap/ic_launcher_gummy"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Donut (Art) -->
-        <activity-alias
-            android:name=".IconArtDonut"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_donut"
-            android:roundIcon="@mipmap/ic_launcher_donut"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Candy Cane (Art) -->
-        <activity-alias
-            android:name=".IconArtCandyCane"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_cane"
-            android:roundIcon="@mipmap/ic_launcher_cane"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Telly (Art) -->
-        <activity-alias
-            android:name=".IconArtTelly"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_telly"
-            android:roundIcon="@mipmap/ic_launcher_telly"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Mixtape (Art) -->
-        <activity-alias
-            android:name=".IconArtMixtape"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_mixtape"
-            android:roundIcon="@mipmap/ic_launcher_mixtape"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Bauhaus (Art) -->
-        <activity-alias
-            android:name=".IconArtBauhaus"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_bauhaus"
-            android:roundIcon="@mipmap/ic_launcher_bauhaus"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Tide (Art) -->
-        <activity-alias
-            android:name=".IconArtTide"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_tide"
-            android:roundIcon="@mipmap/ic_launcher_tide"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
 
         <!-- Files Flow hands to other apps: recap cards and playlist files, only from their cache folders. -->
         <provider

@@ -8,8 +8,8 @@ import java.time.Instant
 private val ReleaseJson = Json { ignoreUnknownKeys = true }
 private const val SHA256_PREFIX = "sha256:"
 private const val APK_SUFFIX = ".apk"
-internal const val GITHUB_APK_PREFIX = "flow"
-private val OtherFlavorApkPrefixes = listOf("flow-foss", "flow-auth")
+internal const val GITHUB_APK_PREFIX = "glow-player"
+private val OtherFlavorApkPrefixes = listOf("glow-player-foss", "glow-player-auth")
 
 @Serializable
 internal data class GitHubRelease(
